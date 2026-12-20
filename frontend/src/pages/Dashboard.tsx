@@ -1,8 +1,15 @@
-
 import { useEffect, useState } from "react";
-import { CalendarDays, ListChecks, Clock, CheckCircle } from "lucide-react";
+import {
+  ArrowRight,
+  CalendarDays,
+  CheckCircle,
+  Clock,
+  ListChecks,
+  UploadCloud,
+} from "lucide-react";
 import { Link } from "react-router-dom";
 
+import OrbitalEmblem from "../components/OrbitalEmblem";
 import SummaryCard from "../components/SummaryCard";
 import { getMeetings } from "../services/api";
 
@@ -25,16 +32,29 @@ function Dashboard() {
 
   return (
     <div className="page">
-      <div className="page-header">
-        <div>
-          <p className="eyebrow">OVERVIEW</p>
-          <h1>Dashboard</h1>
-          <p>Here's what's happening with your meetings.</p>
+      <div className="hero-banner">
+        <div className="hero-banner-content">
+          <p className="eyebrow">COMMAND CENTER</p>
+          <h1>Meeting2Execution</h1>
+          <p>
+            Convert conversations into grounded, deduplicated, dependency-ordered
+            GitHub &amp; Jira executions.
+          </p>
+          <div className="action-buttons">
+            <Link to="/upload" className="primary-btn">
+              <UploadCloud size={16} /> Upload Meeting
+            </Link>
+            <Link to="/meetings" className="secondary-btn">
+              View All Meetings <ArrowRight size={15} />
+            </Link>
+          </div>
         </div>
 
-        <Link to="/meetings" className="primary-btn">
-          + New Meeting
-        </Link>
+        <OrbitalEmblem
+          size="lg"
+          showControls
+          label="Meeting2Execution animated orbital emblem"
+        />
       </div>
 
       {error && <p className="error-text">{error}</p>}
@@ -44,53 +64,75 @@ function Dashboard() {
           title="Total Meetings"
           value={meetings.length}
           icon={CalendarDays}
-          description="Meetings uploaded"
+          description="Meetings indexed in memory"
         />
 
         <SummaryCard
           title="Extracted Tasks"
           value={tasks.length}
           icon={ListChecks}
-          description="Tasks identified by AI"
+          description="Action items identified by AI"
         />
 
         <SummaryCard
           title="Pending Approvals"
           value={pending}
           icon={Clock}
-          description="Waiting for your review"
+          description="Waiting for human review"
         />
 
         <SummaryCard
           title="Decisions"
           value={decisions.length}
           icon={CheckCircle}
-          description="Decisions extracted"
+          description="Historical decisions tracked"
         />
       </div>
 
       <div className="content-card">
         <div className="card-row">
           <h2>Recent Meetings</h2>
-          <Link to="/meetings">View all</Link>
+          <Link to="/meetings" className="source-link">
+            View all →
+          </Link>
         </div>
 
         {meetings.length === 0 ? (
-          <p>No meetings found. Upload your first transcript.</p>
+          <p className="muted-text">
+            No meetings found. Upload your first transcript.
+          </p>
         ) : (
-          meetings.slice(0, 5).map((meeting) => (
-            <Link
-              key={meeting.id}
-              to={`/meetings/${meeting.id}`}
-              className="meeting-row"
-            >
-              <div>
-                <strong>{meeting.title}</strong>
-                <p>{meeting.created_at || "Recently uploaded"}</p>
-              </div>
-              <span>View →</span>
-            </Link>
-          ))
+          meetings.slice(0, 5).map((meeting) => {
+            const formatted = meeting.created_at
+              ? new Date(meeting.created_at).toLocaleDateString(undefined, {
+                  year: "numeric",
+                  month: "short",
+                  day: "numeric",
+                })
+              : "Recently uploaded";
+            return (
+              <Link
+                key={meeting.id}
+                to={`/meetings/${meeting.id}`}
+                className="meeting-row"
+              >
+                <div>
+                  <div className="meeting-row-title">
+                    <strong>{meeting.title}</strong>
+                    {meeting.project_name && (
+                      <span className="flag-badge decision-ref">
+                        {meeting.project_name}
+                      </span>
+                    )}
+                  </div>
+                  <p>{formatted}</p>
+                </div>
+                <span className="meeting-row-action">
+                  View <ArrowRight size={14} />
+                </span>
+              </Link>
+            );
+          })
         )}
       </div>
     </div>

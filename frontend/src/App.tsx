@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
 import Dashboard from "./pages/Dashboard";
 import Meetings from "./pages/Meetings";
+import UploadMeeting from "./pages/UploadMeeting";
 import MeetingDetails from "./pages/MeetingDetails";
 import Projects from "./pages/Projects";
 import Executions from "./pages/Executions";
@@ -68,7 +69,9 @@ function App() {
             <Route path="/projects" element={<Projects />} />
             <Route path="/executions" element={<Executions />} />
             <Route path="/meetings" element={<Meetings />} />
+            <Route path="/upload" element={<UploadMeeting />} />
             <Route path="/meetings/:id" element={<MeetingDetails />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
       </div>

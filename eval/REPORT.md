@@ -25,7 +25,7 @@
 
 | Stage | Avg (ms) | P50 (ms) | P95 (ms) |
 | :--- | ---: | ---: | ---: |
-| Embedding (`fastembed`, 384d) | `28.66` | `29.71` | `32.42` |
+| Embedding (`fastembed`, 384d) | `48.71` | `52.81` | `60.81` |
 
 ## Pairwise Duplicate Scores
 
