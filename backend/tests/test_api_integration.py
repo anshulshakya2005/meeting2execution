@@ -1,7 +1,8 @@
+ 
 import hashlib
 import hmac
 import json
-
+import os
 from backend.models import Meeting, Task
 from backend.tests.conftest import register_and_login
 
@@ -157,8 +158,8 @@ def test_full_approval_dag_idempotency_and_pr_merge_flow(client, db_session):
         },
     }
     raw = json.dumps(webhook_payload).encode("utf-8")
-    sig = "sha256=" + hmac.new(b"unit-test-webhook-secret", raw, hashlib.sha256).hexdigest()
-
+    secret = os.environ["GITHUB_WEBHOOK_SECRET"].encode("utf-8")
+    sig = "sha256=" + hmac.new(secret, raw, hashlib.sha256).hexdigest()
     # Invalid signature rejected
     bad_wh = client.post(
         "/api/webhooks/github",

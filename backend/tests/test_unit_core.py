@@ -1,5 +1,6 @@
 import hashlib
 import hmac
+import os
 
 import pytest
 
@@ -109,7 +110,7 @@ def test_pr_reference_extraction_and_state():
 
 def test_github_webhook_signature_verification():
     body = b'{"action":"opened"}'
-    secret = b"unit-test-webhook-secret"
+    secret = os.environ["GITHUB_WEBHOOK_SECRET"].encode("utf-8")
     valid_sig = "sha256=" + hmac.new(secret, body, hashlib.sha256).hexdigest()
     assert verify_github_webhook_signature(body, valid_sig) is True
     assert verify_github_webhook_signature(body, "sha256=bad") is False
