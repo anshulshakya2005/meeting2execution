@@ -1,0 +1,26 @@
+# Secrets (CRITICAL — never commit!)
+.env
+backend/.env
+frontend/.env
+*.env.local
+
+# Python
+backend/.venv/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Logs / OS / Editor
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

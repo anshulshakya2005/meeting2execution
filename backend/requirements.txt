@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+python-multipart
+sqlalchemy
+psycopg[binary]
+pydantic
+pydantic-settings
+python-dotenv
+groq
+pgvector
+fastembed
+numpy
+pyjwt
+bcrypt

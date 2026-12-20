@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: meeting2execution-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: meeting2execution-db
+          property: connectionString
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: JWT_EXPIRE_MINUTES
+        value: "1440"
+      - key: CORS_ORIGINS
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: GITHUB_DEFAULT_OWNER
+        sync: false
+      - key: GITHUB_DEFAULT_REPO
+        sync: false
+      - key: GITHUB_MOCK_MODE
+        value: "false"
+      - key: GITHUB_WEBHOOK_SECRET
+        generateValue: true
+      - key: JIRA_MOCK_MODE
+        value: "true"
+
+databases:
+  - name: meeting2execution-db
+    databaseName: meeting2execution
+    user: m2e_user
+    plan: starter

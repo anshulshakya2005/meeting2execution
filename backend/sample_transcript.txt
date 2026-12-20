@@ -1,0 +1,1 @@
+"We need to implement Google OAuth authentication. Naitik will handle the backend implementation by Friday. Ashish will create the login UI. We decided to use PostgreSQL for user profile storage. The frontend integration depends on the backend API being ready. We should also write integration tests before deployment."

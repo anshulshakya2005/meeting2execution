@@ -1,0 +1,87 @@
+{
+  "version": "1.0",
+  "description": "Labeled evaluation dataset for Meeting2Execution extraction F1, duplicate detection, ambiguity, and dependency tracking.",
+  "meetings": [
+    {
+      "id": "m1_kickoff",
+      "transcript": "Sprint 1 Kickoff. Decision: We decided to use PostgreSQL for storing user profiles and sessions. Decision: We decided to use Google OAuth 2.0 with 1-hour JWT access tokens. Naitik will implement the Google OAuth backend callback API by 2026-12-28. Priya will set up the PostgreSQL users and sessions schema by 2026-12-29.",
+      "expected_decisions": [
+        "Use PostgreSQL for storing user profiles and sessions",
+        "Use Google OAuth 2.0 with 1-hour JWT access tokens"
+      ],
+      "expected_tasks": [
+        {
+          "title": "Implement Google OAuth backend callback API",
+          "assignee": "Naitik",
+          "deadline": "2026-12-28",
+          "is_ambiguous": false
+        },
+        {
+          "title": "Set up PostgreSQL users and sessions schema",
+          "assignee": "Priya",
+          "deadline": "2026-12-29",
+          "is_ambiguous": false
+        }
+      ]
+    },
+    {
+      "id": "m2_followup",
+      "transcript": "Sprint 2 Follow-up. Reminder: we still need to build the Google OAuth backend callback API. Also someone should maybe look into performance caching soon. Ashish will create the login page UI by 2027-01-05. The login page UI depends on the Google OAuth backend callback API being ready.",
+      "expected_decisions": [],
+      "expected_tasks": [
+        {
+          "title": "Build Google OAuth backend callback API",
+          "assignee": null,
+          "deadline": null,
+          "is_ambiguous": true,
+          "duplicate_of": "Implement Google OAuth backend callback API"
+        },
+        {
+          "title": "Look into performance caching",
+          "assignee": null,
+          "deadline": null,
+          "is_ambiguous": true
+        },
+        {
+          "title": "Create login page UI",
+          "assignee": "Ashish",
+          "deadline": "2027-01-05",
+          "is_ambiguous": false,
+          "depends_on": "Build Google OAuth backend callback API"
+        }
+      ]
+    }
+  ],
+  "duplicate_pairs": [
+    {
+      "a": "Implement Google OAuth backend callback API and persist sessions",
+      "b": "Build Google OAuth backend callback API to handle sign-in",
+      "is_duplicate": true
+    },
+    {
+      "a": "Set up PostgreSQL schema for user profiles and billing",
+      "b": "Create PostgreSQL database tables for users and subscriptions",
+      "is_duplicate": true
+    },
+    {
+      "a": "Implement Google OAuth backend callback API",
+      "b": "Create login page UI and account settings screen",
+      "is_duplicate": false
+    },
+    {
+      "a": "Build Stripe subscription billing webhook handler",
+      "b": "Write end-to-end integration tests for checkout",
+      "is_duplicate": false
+    },
+    {
+      "a": "Enforce rate limiting on public authentication endpoints",
+      "b": "Add request throttling to login and billing APIs",
+      "is_duplicate": true
+    },
+    {
+      "a": "Deploy backend API to Render",
+      "b": "Prepare architecture diagram and README",
+      "is_duplicate": false
+    }
+  ]
+}
